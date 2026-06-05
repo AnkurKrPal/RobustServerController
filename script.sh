@@ -10,8 +10,16 @@ DEPS=(
     arp-scan
 )
 
-sudo apt update
-sudo apt install -y "${DEPS[@]}"
+# docker aware apt command
+# docker / root: no sudo; normal user: sudo apt
+if [ "$(id -u)" -eq 0 ]; then
+  APT="apt-get"
+else
+  APT="sudo apt"
+fi
+
+$APT update
+$APT install -y "${DEPS[@]}"
 echo -e "\033[32m[OK] Dependencies installed.\033[0m"
 
 PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"

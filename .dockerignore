@@ -1,0 +1,4 @@
+build/
+serverinfo.json
+*.gch
+.git/
